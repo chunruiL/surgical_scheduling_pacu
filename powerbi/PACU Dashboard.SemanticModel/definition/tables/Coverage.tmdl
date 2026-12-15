@@ -1,0 +1,56 @@
+table Coverage
+	lineageTag: 3a66d8c2-ab47-52d3-883d-41543e30deb5
+
+	measure 'Share of days with enough beds' =
+			VAR rs = SELECTEDVALUE ( ResultSet[ResultSetKey], "service" )
+			RETURN
+			    CALCULATE ( AVERAGE ( Coverage[Share of days covered] ), ResultSet[ResultSetKey] = rs )
+		formatString: 0%
+		displayFolder: Results
+		lineageTag: 456486c7-2aea-552a-b53b-8ba7f397d989
+
+	column ScheduleKey
+		dataType: string
+		isHidden
+		lineageTag: b52d1fe2-3d10-5055-9568-e38283398b69
+		summarizeBy: none
+		sourceColumn: ScheduleKey
+
+		annotation SummarizationSetBy = User
+
+	column Beds
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c6feb21-f711-54bf-b42e-8ea500b92658
+		summarizeBy: none
+		sourceColumn: Beds
+
+		annotation SummarizationSetBy = User
+
+	column 'Share of days covered'
+		dataType: double
+		formatString: 0%
+		lineageTag: 026bbedb-cde8-5cde-ba4a-148255cfc578
+		summarizeBy: none
+		sourceColumn: Share of days covered
+
+		annotation SummarizationSetBy = User
+
+	partition Coverage = m
+		mode: import
+		source =
+				let
+				    Demo = Text.Combine({
+				        "jZhNbtswFIT3PUUOYBQiqR9y222XOUBhyEpT1LEMxw4QoIevSTkW37yhZC+4GH6Q7I/USPJz/zrsLvvh5/C5+THs3jfPr9vT8DS+PO22n+9P/fgxnIbdt/fh9PGnH/71l9NpOJw3blN9r1Ra07SJqXW+Cs08eoW1EeuCa5tsVFR3pZw4UmicovyVakzjO1d9jUFB4QplQBoVZKorFaq6a8191N/dmEjlTNdaTdmNIX6ME/F4PP96G3fDHiTPedIsf53vLAFXzM9gdG8M/EzCRft1WznTzSPBfDIrTmsIFhcA1rsh2LQEwVatq79GdrjrInCP4D2bAPOnbb8fUPsUrjmfqCg8dxNHZNrk0NvGhfuooCjaSzMGGc++fGDh1SBLDU0tTW+mLqffw3jAGoC0pmlpMwJWqAGgCjUAFK8BgHgNAFSoAaR4DSBlqUtQrGpA5UlzWRXUANm7Ckw1UFvfdNlIuGRfOiNUtN8GXxs7jwQLS2axBeR1w846rYFqC83Zgm5cB1EKMlxbgawUdLlKKKp3wntnGoSid9UuEvGLlr46YsmQrAxIDU0tTSePhzHGhzN0hooLLhVXqBHF8R5RWNrKYosap6lUJE547TSVmkTu+KCpaSOLM1pyMN4lGrPcMtrHOiET9YpZKBQHN7qakbxRCBjXoYGTMy49WsgP5dIer+WHcfzhgoGmJBSXQFXJPJN3CaaFJwzEUptAmXSKit4byWgoPWTAR0Ge/oRA01tpqNjw2PJ4knYctn/Hw/4TekPFNY8LW1RxaYNauE1pLKpap1JNQOloKrD7oqLSxvRwk9VUagl5LEMwy52i67h1Xy77Pcq+54VNqsE1/3dwevWQH4KlnpbVFBzh/KLcO0ZfPTQ2tUNR78yZgkcUP08Q83k/k4lH3C/2MyF5PxPwAf8LT32ESysgardqGffAEoiCZjO2OIOrkBc0pjVNUx8vLEr2eAfPZQpKfYzPIgh5+o0DTW99rGLDY8vjydFu6Me3I7QxhDULC5sRKN7DANEWBoZ2MDC0gYGh/YsMbV+ELPMnreLVr+LCta+4Zdn4hw+0rqL4Ra8wv6Bz5d8eRfHLXWOG65Oy1YWe5dv+fNnuj9v+op1nc+viMzjZF412HQtsXAHo3a6AxmV48KievUxzNKyIztBbjxQmzdKkXZqUi5J3r8xWFmGpiCXTLm7orIXhTRwQT753IBl4E+0LoWXh5Oc/"
+				    }),
+				    Content = if Text.Lower(Text.Trim(DataFolder)) = "demo"
+				        then Binary.Decompress(Binary.FromText(Demo, BinaryEncoding.Base64), Compression.Deflate)
+				        else File.Contents(DataFolder & "\Coverage.csv"),
+				    Source = Csv.Document(Content, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"ScheduleKey", type text}, {"Beds", Int64.Type}, {"Share of days covered", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,55 @@
+table Service
+	lineageTag: 461a56f2-9aee-527e-a6cf-2b012ccae5ea
+
+	column Service
+		dataType: string
+		lineageTag: 4586274a-16b8-5e5c-96ef-b9596c4bc50c
+		summarizeBy: none
+		sourceColumn: Service
+
+		annotation SummarizationSetBy = User
+
+	column 'Service name'
+		dataType: string
+		lineageTag: 990dca97-df74-5abf-b838-63ecdd8a4b88
+		summarizeBy: none
+		sourceColumn: Service name
+
+		annotation SummarizationSetBy = User
+
+	column Colour
+		dataType: string
+		isHidden
+		lineageTag: 1032f914-4e0d-58e8-810f-7a05d9f979f6
+		summarizeBy: none
+		sourceColumn: Colour
+
+		annotation SummarizationSetBy = User
+
+	column Tint
+		dataType: string
+		isHidden
+		lineageTag: 03d86602-f8c4-5a36-913d-1f08f1200d37
+		summarizeBy: none
+		sourceColumn: Tint
+
+		annotation SummarizationSetBy = User
+
+	partition Service = m
+		mode: import
+		source =
+				let
+				    Demo = Text.Combine({
+				        "TY9Ni4MwFEX3+RVSYVZv0SZR47KUIC1FxdhFlzF5dgQ/StQB//1EZjFdvcW9nHueQvfTGQT1d4NRDwiXqZ9WB3U3LkTmNRykdhCM04zBV7B8u0kvBwjjNOVRCyG1DGlL5FOC3DCYV/dCt0FoheFJAmHEODJBMpnL6nyHDEd0uv/oJSmNme9RZtmJZM8csm1E4yVee3wUVhsfH1nDNbkV17xWcJu8XODw3WuDA46L9zmlibHeR7M2ikh5P6v6elFQ9npeOvM/2KQxjymEXHj1I1FlUXmiek9umfcHnV4H7Xm2sVp4HvKGC/KoCni4XeqTJdKENl6eCUa5Ib8="
+				    }),
+				    Content = if Text.Lower(Text.Trim(DataFolder)) = "demo"
+				        then Binary.Decompress(Binary.FromText(Demo, BinaryEncoding.Base64), Compression.Deflate)
+				        else File.Contents(DataFolder & "\Service.csv"),
+				    Source = Csv.Document(Content, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Service", type text}, {"Service name", type text}, {"Colour", type text}, {"Tint", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

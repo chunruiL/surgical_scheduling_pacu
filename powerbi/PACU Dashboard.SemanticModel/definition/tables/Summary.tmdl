@@ -1,0 +1,200 @@
+table Summary
+	lineageTag: 6102a64a-770a-530a-9ef7-184c66135efa
+
+	measure 'Effect: change in average peak' =
+			VAR rs = SELECTEDVALUE ( ResultSet[ResultSetKey], "service" )
+			RETURN
+			    IF (
+			        SELECTEDVALUE ( Schedule[Policy] ) <> "current",
+			        CALCULATE ( SUM ( Summary[Change in average peak] ), ResultSet[ResultSetKey] = rs )
+			    )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Results
+		lineageTag: 60f0358a-a1ba-5ab1-8650-8cee21451cf6
+
+	measure 'Effect: 95% interval, low' =
+			VAR rs = SELECTEDVALUE ( ResultSet[ResultSetKey], "service" )
+			RETURN
+			    CALCULATE ( SUM ( Summary[Change CI low] ), ResultSet[ResultSetKey] = rs )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Results
+		lineageTag: cbe68f11-48be-5590-9f4f-ad7dd8d4b83b
+
+	measure 'Effect: 95% interval, high' =
+			VAR rs = SELECTEDVALUE ( ResultSet[ResultSetKey], "service" )
+			RETURN
+			    CALCULATE ( SUM ( Summary[Change CI high] ), ResultSet[ResultSetKey] = rs )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Results
+		lineageTag: 8ec07c69-dd54-5e43-be0e-4527ca219b36
+
+	measure 'Table: days' =
+			VAR rs = SELECTEDVALUE ( ResultSet[ResultSetKey], "service" )
+			RETURN
+			    CALCULATE ( SUM ( Summary[Days] ), ResultSet[ResultSetKey] = rs )
+		formatString: 0
+		displayFolder: Results
+		lineageTag: c79d762a-a2ba-5181-8c2d-93d0748ceda1
+
+	column ScheduleKey
+		dataType: string
+		isHidden
+		lineageTag: 9c1b2d16-aa06-5789-b9c6-e9b11094bcad
+		summarizeBy: none
+		sourceColumn: ScheduleKey
+
+		annotation SummarizationSetBy = User
+
+	column Days
+		dataType: int64
+		formatString: 0
+		lineageTag: bb2aa55d-9af4-52d3-a4fb-0df8cee28c98
+		summarizeBy: none
+		sourceColumn: Days
+
+		annotation SummarizationSetBy = User
+
+	column 'Average peak'
+		dataType: double
+		formatString: 0.00
+		lineageTag: fbc1055e-8ccb-587b-a7f9-5f379635c3f2
+		summarizeBy: none
+		sourceColumn: Average peak
+
+		annotation SummarizationSetBy = User
+
+	column 'Peak SD'
+		dataType: double
+		formatString: 0.00
+		lineageTag: e78e0c38-2019-502a-b91e-18510af8f311
+		summarizeBy: none
+		sourceColumn: Peak SD
+
+		annotation SummarizationSetBy = User
+
+	column 'Highest peak'
+		dataType: double
+		formatString: 0
+		lineageTag: 21ab5e20-8160-596f-9854-456d668488f3
+		summarizeBy: none
+		sourceColumn: Highest peak
+
+		annotation SummarizationSetBy = User
+
+	column 'Beds 95% of days'
+		dataType: double
+		formatString: 0
+		lineageTag: be325874-bc7a-5c55-ab4c-eac44a439b3f
+		summarizeBy: none
+		sourceColumn: Beds 95% of days
+
+		annotation SummarizationSetBy = User
+
+	column 'Beds busiest day'
+		dataType: double
+		formatString: 0
+		lineageTag: f5b6e601-10b2-5e3a-981c-ac1eac8ddaec
+		summarizeBy: none
+		sourceColumn: Beds busiest day
+
+		annotation SummarizationSetBy = User
+
+	column 'Within-day variance'
+		dataType: double
+		formatString: 0.00
+		lineageTag: bfeeeddb-c810-5dc5-8657-fae93dde9664
+		summarizeBy: none
+		sourceColumn: Within-day variance
+
+		annotation SummarizationSetBy = User
+
+	column 'Bed hours per day'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 006992df-fa0a-5ce5-bfd7-69c572d42766
+		summarizeBy: none
+		sourceColumn: Bed hours per day
+
+		annotation SummarizationSetBy = User
+
+	column 'Minutes above 8 beds'
+		dataType: double
+		formatString: 0
+		lineageTag: 3c8fdd84-04f2-5dd0-967e-8ae9b43d2858
+		summarizeBy: none
+		sourceColumn: Minutes above 8 beds
+
+		annotation SummarizationSetBy = User
+
+	column 'Room min past 15:30'
+		dataType: double
+		formatString: 0
+		lineageTag: de684d06-f3f9-54ac-8d4f-6bb3be4b6732
+		summarizeBy: none
+		sourceColumn: Room min past 15:30
+
+		annotation SummarizationSetBy = User
+
+	column 'Change in average peak'
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 6055eb37-72db-5791-87c8-39796d202547
+		summarizeBy: none
+		sourceColumn: Change in average peak
+
+		annotation SummarizationSetBy = User
+
+	column 'Change CI low'
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 68ed5ec1-75a0-57b3-b0a7-ff3514962c0e
+		summarizeBy: none
+		sourceColumn: Change CI low
+
+		annotation SummarizationSetBy = User
+
+	column 'Change CI high'
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 9c51a803-6dce-52c6-882f-bd9088cfdd29
+		summarizeBy: none
+		sourceColumn: Change CI high
+
+		annotation SummarizationSetBy = User
+
+	column 'Days lower'
+		dataType: double
+		formatString: 0%
+		lineageTag: a2a9c64f-ef4e-526a-b992-647e09d42778
+		summarizeBy: none
+		sourceColumn: Days lower
+
+		annotation SummarizationSetBy = User
+
+	column 'Days higher'
+		dataType: double
+		formatString: 0%
+		lineageTag: b4d9be44-ad37-56d5-93c8-f6d454dc80f7
+		summarizeBy: none
+		sourceColumn: Days higher
+
+		annotation SummarizationSetBy = User
+
+	partition Summary = m
+		mode: import
+		source =
+				let
+				    Demo = Text.Combine({
+				        "3VhNbyM3DL3vr/Clt4kgiiIl9dbuHloUBYruocfC68xujCZ24I8UC/TH90njOENlcl+sgCgOIWv4SL5HTj5u7sbb8/342/h1+LD+ehx+ehoP6y/j6nFc/zP8gW318cPwy/bL3Xg8Tcafx9vjqsgPq/3n1W39SjN8Oh+39Qgsw1/b0912d4OPq6f1YbvebcZ6aHW3Px+OuOTQTv2+3Z1P43G1/rR/Gld59QnXDH/u9w+rh+1u9bjGZSQ/sh/e36138AjG9dy5i/n9r6v7/b+zv+7gbMNS7eNh+liN4+HdcTw8bTfjf+vN6by+HyjokJ34VFif9zyQE82RckwcU1RWnHN+IMLvQV0ukgtH9imLpzhwcSFGpkBa6p7iQNkFrxzLZadBihP7FO98TErlZa8m/JBn3KHXvZoDZ1/kuldTohiyXPcrtM35cBh3pwu22T3YKzQJIp6zUIxKyUJLhYJ40cAlhkSL0JIrBtugxRl/81DX1Z/94+nvh/3tOEU7uc5vuBQo4LuJQ8maCYCJqk/NLXESNBevmtlHliRLTkXgzEG4PO+DZgcsWpDHtofhxrvURQOmojba1SY2LwnRltcJoG69AD6sN/djQ6vudYqLlgCnOOZSPMHVDLDYAcLnQiQlsxbxKotQa42k4Eqcr+GG3BXqtA83wdYgLqzH0ixKQep9uZjYlYV6e3c8H76M+913yZsLtG+GNxd/et7YNMEBx1SAIEdPHChLuPjkq0/iEiMNHHxEBYvkJZ9waBaJkLXSxpBEGh9MFbG8QSXOZtU66hJVU0Lmrlhe8M5pY7LmC8AiulSjX7ywBPCZfOMN4IL9ohFBCBUYHrxIm9ixocaf55ThSg+1RZ2qLSf2JNe9mkwJ1cCBRvMzIPYSjXb7CnZ3sjzi7n4UWwwawc4cUgzcFVtRiIRmVJuSD2Hg5JilpJynHbWmLpi1TKOeHMihxSDtmM1+U6CFU2xV5AWq5VVXSZVXPqP22aNQAamXjJRCDqjzEhNCugjVDyrOYIkTk64u9FTqCrq2IFZf8KjiA5xAKZgWpF4o4W7xhdQvRZxd6rVWQ0f42Hhj6kZS60GdMFTKmSIsNejCnQAstKAXxHMycfdIPFF8zFlQSVKI8ciXHkTKFRciwajrJayVd8pOZ80GpG4tqAeCFmTVth1LantVdchqel4osnd16Nvv7r8+kweJy65v32BwxpyAcaC2MmQrzysqOQqe66ABpS7smyrWnlRILnvtQUZ7YJLorMuN3PZUaCQwgt5S1Avl1Kv6L7+Ae6ZLQ/e6w6pESF0KlS7eJwvOUyoZ2AKSGhD/RXDmTqrcmTtDE3Wu7lTqfD7ft2ijB5kRgypxYkL7wXwV0Ny1jnNz4iRJEVoWwa4QQK0Fj8SZwQ1nVF0XfxBCuzXNbuarjV9sBbzyxgp6bUvUybeFOynFhLdzDT3Xo9NKAhEykoDZw+JNrJq4YFgoymUBLiZCswA3WYltOmyRhQluP+DVltv1yeVJ9W24k0xo9atnEh6IFsRIIEgUNPk4U4kAkfUeYzkBaExLiW2DqlpmN5GwVC9vDarSvyigxXa2JZW4HTf7h8fvUiMu0L4Nhbg4Uwkzxfr2fJhIY8H4xhqUMVFNGbprLJcXgzINqhJLKvBWSyLE47VLiCzZMsLolq1PKBjfv7bB1k0lrd1qTyTfV0ibU4M99xrw43pznhB3bRiAiZN4H/CmgFe59DytlmlaxTROyAC6aYJILNaX61kMxGaio2V0aK7sZba0RcYqYOVm6kPqX52aI55r4nfaA57RziTRSksbnDByl/qvCLxsYESfv7wHFsFgzgTtwKG3FDF02t4k0epfapLYD+dgtg/puqqw9y8mC3L4Pw=="
+				    }),
+				    Content = if Text.Lower(Text.Trim(DataFolder)) = "demo"
+				        then Binary.Decompress(Binary.FromText(Demo, BinaryEncoding.Base64), Compression.Deflate)
+				        else File.Contents(DataFolder & "\Summary.csv"),
+				    Source = Csv.Document(Content, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"ScheduleKey", type text}, {"Days", Int64.Type}, {"Average peak", type number}, {"Peak SD", type number}, {"Highest peak", type number}, {"Beds 95% of days", type number}, {"Beds busiest day", type number}, {"Within-day variance", type number}, {"Bed hours per day", type number}, {"Minutes above 8 beds", type number}, {"Room min past 15:30", type number}, {"Change in average peak", type number}, {"Change CI low", type number}, {"Change CI high", type number}, {"Days lower", type number}, {"Days higher", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

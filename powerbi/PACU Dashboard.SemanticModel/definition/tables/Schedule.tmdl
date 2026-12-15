@@ -1,0 +1,85 @@
+table Schedule
+	lineageTag: 467579f3-0651-5224-b8a4-5b07a014c150
+
+	column ScheduleKey
+		dataType: string
+		isHidden
+		lineageTag: 691ffe51-2619-5364-8518-477136bfc845
+		summarizeBy: none
+		sourceColumn: ScheduleKey
+
+		annotation SummarizationSetBy = User
+
+	column ResultSetKey
+		dataType: string
+		isHidden
+		lineageTag: 5bdc200f-732d-5a05-955a-35298c963932
+		summarizeBy: none
+		sourceColumn: ResultSetKey
+
+		annotation SummarizationSetBy = User
+
+	column Policy
+		dataType: string
+		lineageTag: c413dd07-84ae-595b-9fc3-bcb14fe55f32
+		summarizeBy: none
+		sourceColumn: Policy
+
+		annotation SummarizationSetBy = User
+
+	column Schedule
+		dataType: string
+		lineageTag: 84327f26-27c0-5387-9cd2-832d0ed32a4a
+		summarizeBy: none
+		sourceColumn: Schedule
+		sortByColumn: Sort
+
+		annotation SummarizationSetBy = User
+
+	column Colour
+		dataType: string
+		isHidden
+		lineageTag: e06a339b-26b1-5613-bf76-d9c5a0177456
+		summarizeBy: none
+		sourceColumn: Colour
+
+		annotation SummarizationSetBy = User
+
+	column Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 931afc22-29ff-5f82-9fb1-c85a0afc3a74
+		summarizeBy: none
+		sourceColumn: Sort
+
+		annotation SummarizationSetBy = User
+
+	column Focus
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a880bff1-cf0b-5047-8d52-97cfae4e9516
+		summarizeBy: none
+		sourceColumn: Focus
+
+		annotation SummarizationSetBy = User
+
+	partition Schedule = m
+		mode: import
+		source =
+				let
+				    Demo = Text.Combine({
+				        "lZTLbtswEEX3/QrC2rToLGQjkqslIzso0EWCGF0XLDWO1SqkwEcAA/34iuVL7ivyyp6hzpXOFewDP2FnB/yEZ3hEbQdzQOOGBzn0/AyHcA6tHKRVcJDKwJ3kVr/RqF56jj8YN5YNEEYII9WkN+TExhEFdlA0Fa1oDSWUCeRWKRQmkXFu/ScZ1ZTlDoob2pS7BtawTrAczZdn2WG+cd7cW0X8t2Jfb/ebDdRzcoqdhBLmx4+96HT/dDLk7YjqiNyQo1TImTb6HRSbLd3XJaxLF2TVE0qRxP24RDyASTyQy8QDPBMP+KvikQziEbtaXEiHChPN47xAPaHRNbGL5BOeXVPAa/qZ9cIZvLqAEdl3KYZzLCDOCwpIaPRN7KICEu5sj3aY3TttVtmfuAWRX79NNv0LrqC4q9pbuoXq9yx//UWYX83T3DF5T44DMwK1Ju7S1UXJOdOXmgP9vEot/zNtXnSHXD6PsWY/LSg5YLHRwC0qOKDO39+nm/7tQsDlMvUyOfgtuX8k0wkzvRQaClrVze0OPuQHygEj4/bP2F/bv+Q+0PYz0Yadp9TdDW3LHTSXz+pf0Czwf7+EyPlXEqGrfwU/AQ=="
+				    }),
+				    Content = if Text.Lower(Text.Trim(DataFolder)) = "demo"
+				        then Binary.Decompress(Binary.FromText(Demo, BinaryEncoding.Base64), Compression.Deflate)
+				        else File.Contents(DataFolder & "\Schedule.csv"),
+				    Source = Csv.Document(Content, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"ScheduleKey", type text}, {"ResultSetKey", type text}, {"Policy", type text}, {"Schedule", type text}, {"Colour", type text}, {"Sort", Int64.Type}, {"Focus", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

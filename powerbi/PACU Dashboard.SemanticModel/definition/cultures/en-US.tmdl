@@ -1,0 +1,638 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "dayresults.week_highest_pacu_peak": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DayResults",
+			          "ConceptualProperty": "Week: highest PACU peak"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Highest PACU peak: as it happened → our model": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dayresults.week_average_daily_peak": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DayResults",
+			          "ConceptualProperty": "Week: average daily peak"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Average daily PACU peak: as it happened → our model": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dayresults.day_pacu_peak": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DayResults",
+			          "ConceptualProperty": "Day: PACU peak"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Day's PACU peak (all patients): as it happened → our model": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dayresults.average_daily_peak_main_schedules": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DayResults",
+			          "ConceptualProperty": "Average daily peak (main schedules)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Average daily PACU peak": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dayresults.card_days_lowered": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DayResults",
+			          "ConceptualProperty": "Card: days lowered"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Days our model lowers the peak": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dayresults.card_hindsight": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DayResults",
+			          "ConceptualProperty": "Card: hindsight"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Hindsight: average daily peak (change)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dayresults.card_average_daily_peak": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DayResults",
+			          "ConceptualProperty": "Card: average daily peak"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Average daily PACU peak: current → our model (change)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dayresults.card_beds_on_the_busiest_day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DayResults",
+			          "ConceptualProperty": "Card: beds on the busiest day"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Beds on the busiest day: current → our model": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dayresults.card_result_set": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DayResults",
+			          "ConceptualProperty": "Card: result set"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Days in this result set": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dayresults.card_withinday_variance": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DayResults",
+			          "ConceptualProperty": "Card: within-day variance"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Within-day variance of the PACU count": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dayresults.card_share_of_hindsight_gain": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DayResults",
+			          "ConceptualProperty": "Card: share of hindsight gain"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Share of the hindsight gain reached": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dayresults.card_beds_for_95_of_days": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DayResults",
+			          "ConceptualProperty": "Card: beds for 95% of days"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Beds for 95% of days: current → our model": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dayresults.change_in_peak_day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DayResults",
+			          "ConceptualProperty": "Change in peak (day)"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dayresults.card_room_time_past_1530": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "DayResults",
+			          "ConceptualProperty": "Card: room time past 15:30"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Room time past 15:30, per day": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cases.model_position": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Cases",
+			          "ConceptualProperty": "Model position"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Our model's position": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cases.case_chance_of_pacu": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Cases",
+			          "ConceptualProperty": "Case: chance of PACU"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Chance of PACU": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cases.roomday_order_of_cases": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Cases",
+			          "ConceptualProperty": "Room-day: order of cases"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Order of cases: as it happened → our model": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "cases.roomday_last_patient_leaves_the_or": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Cases",
+			          "ConceptualProperty": "Room-day: last patient leaves the OR"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Last patient leaves the OR": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "blocks.selected_room_and_day": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Blocks",
+			          "ConceptualProperty": "Selected room and day"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Selected room and day": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "blocks.block_label": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Blocks",
+			          "ConceptualProperty": "Block label"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "blocks.blocks_this_week": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Blocks",
+			          "ConceptualProperty": "Blocks this week"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Elective blocks": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "blocks.blocks_our_model_reorders": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Blocks",
+			          "ConceptualProperty": "Blocks our model reorders"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Blocks our model reorders": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "summary.table_days": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Summary",
+			          "ConceptualProperty": "Table: days"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Days": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "summary.peak_sd": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Summary",
+			          "ConceptualProperty": "Peak SD"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "SD": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "summary.beds_95_of_days": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Summary",
+			          "ConceptualProperty": "Beds 95% of days"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Beds, 95% of days": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "summary.room_min_past_1530": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Summary",
+			          "ConceptualProperty": "Room min past 15:30"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Room min past 15:30": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "summary.change_ci_low": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Summary",
+			          "ConceptualProperty": "Change CI low"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "95% low": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "summary.change_ci_high": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Summary",
+			          "ConceptualProperty": "Change CI high"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "95% high": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "summary.effect_change_in_average_peak": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Summary",
+			          "ConceptualProperty": "Effect: change in average peak"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Change in average daily peak (beds)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "busydays.gain_by_busyness": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "BusyDays",
+			          "ConceptualProperty": "Gain by busyness"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Change with our model (beds)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "calendar.week_start": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Calendar",
+			          "ConceptualProperty": "Week start"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Week of": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

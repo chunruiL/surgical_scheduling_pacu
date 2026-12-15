@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 944 334" role="img" aria-label="The same six cases in two orders: the booked order needs 4 PACU beds, the new order needs 2" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>The same six cases in two orders: the booked order needs 4 PACU beds, the new order needs 2</title>
+<rect x="0.5" y="0.5" width="943" height="333" rx="10" fill="#ffffff" stroke="#d9dee5"/>
+<text x="20.0" y="34.0" font-size="17" fill="#1f2933" font-weight="700" text-anchor="start">Booked order</text>
+<line x1="78.0" y1="56" x2="78.0" y2="298" stroke="#d9dee5"/>
+<text x="78.0" y="316.0" font-size="12" fill="#5f6b7a" font-weight="400" text-anchor="middle">8:00</text>
+<line x1="170.0" y1="56" x2="170.0" y2="298" stroke="#d9dee5"/>
+<text x="170.0" y="316.0" font-size="12" fill="#5f6b7a" font-weight="400" text-anchor="middle">10:00</text>
+<line x1="262.0" y1="56" x2="262.0" y2="298" stroke="#d9dee5"/>
+<text x="262.0" y="316.0" font-size="12" fill="#5f6b7a" font-weight="400" text-anchor="middle">12:00</text>
+<line x1="354.0" y1="56" x2="354.0" y2="298" stroke="#d9dee5"/>
+<text x="354.0" y="316.0" font-size="12" fill="#5f6b7a" font-weight="400" text-anchor="middle">14:00</text>
+<line x1="446.0" y1="56" x2="446.0" y2="298" stroke="#d9dee5"/>
+<text x="446.0" y="316.0" font-size="12" fill="#5f6b7a" font-weight="400" text-anchor="middle">16:00</text>
+<text x="20.0" y="79.0" font-size="13" fill="#5f6b7a" font-weight="400" text-anchor="start">Room 1</text>
+<text x="20.0" y="111.0" font-size="13" fill="#5f6b7a" font-weight="400" text-anchor="start">Room 2</text>
+<text x="20.0" y="185.0" font-size="13" fill="#5f6b7a" font-weight="400" text-anchor="start">Bed 1</text>
+<text x="20.0" y="217.0" font-size="13" fill="#5f6b7a" font-weight="400" text-anchor="start">Bed 2</text>
+<text x="20.0" y="249.0" font-size="13" fill="#5f6b7a" font-weight="400" text-anchor="start">Bed 3</text>
+<text x="20.0" y="281.0" font-size="13" fill="#5f6b7a" font-weight="400" text-anchor="start">Bed 4</text>
+<text x="20.0" y="156.0" font-size="13" fill="#1f2933" font-weight="700" text-anchor="start">PACU</text>
+<rect x="78.0" y="62" width="46.0" height="24" rx="4" fill="#2f6fb5"/>
+<text x="101.0" y="79.0" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">A</text>
+<rect x="147.0" y="62" width="46.0" height="24" rx="4" fill="#2f6fb5"/>
+<text x="170.0" y="79.0" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">B</text>
+<rect x="216.0" y="62" width="69.0" height="24" rx="4" fill="#2f6fb5"/>
+<text x="250.5" y="79.0" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">C</text>
+<rect x="78.0" y="94" width="23.0" height="24" rx="4" fill="#c9661a"/>
+<text x="89.5" y="111.0" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">D</text>
+<rect x="124.0" y="94" width="69.0" height="24" rx="4" fill="#c9661a"/>
+<text x="158.5" y="111.0" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">E</text>
+<rect x="216.0" y="94" width="92.0" height="24" rx="4" fill="#c9661a"/>
+<text x="262.0" y="111.0" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">F</text>
+<rect x="101.0" y="168" width="107.3" height="24" rx="4" fill="#c9661a" fill-opacity="0.18" stroke="#c9661a" stroke-width="1.5"/>
+<text x="154.7" y="185.0" font-size="14" fill="#c9661a" font-weight="700" text-anchor="middle">D</text>
+<rect x="124.0" y="200" width="92.0" height="24" rx="4" fill="#2f6fb5" fill-opacity="0.18" stroke="#2f6fb5" stroke-width="1.5"/>
+<text x="170.0" y="217.0" font-size="14" fill="#2f6fb5" font-weight="700" text-anchor="middle">A</text>
+<rect x="193.0" y="232" width="46.0" height="24" rx="4" fill="#2f6fb5" fill-opacity="0.18" stroke="#2f6fb5" stroke-width="1.5"/>
+<text x="216.0" y="249.0" font-size="14" fill="#2f6fb5" font-weight="700" text-anchor="middle">B</text>
+<rect x="193.0" y="264" width="107.3" height="24" rx="4" fill="#c9661a" fill-opacity="0.18" stroke="#c9661a" stroke-width="1.5"/>
+<text x="246.7" y="281.0" font-size="14" fill="#c9661a" font-weight="700" text-anchor="middle">E</text>
+<rect x="285.0" y="168" width="38.3" height="24" rx="4" fill="#2f6fb5" fill-opacity="0.18" stroke="#2f6fb5" stroke-width="1.5"/>
+<text x="304.2" y="185.0" font-size="14" fill="#2f6fb5" font-weight="700" text-anchor="middle">C</text>
+<rect x="308.0" y="200" width="107.3" height="24" rx="4" fill="#c9661a" fill-opacity="0.18" stroke="#c9661a" stroke-width="1.5"/>
+<text x="361.7" y="217.0" font-size="14" fill="#c9661a" font-weight="700" text-anchor="middle">F</text>
+<text x="446.0" y="34.0" font-size="17" fill="#b3382c" font-weight="700" text-anchor="end">4 PACU beds</text>
+<line x1="472.0" y1="18" x2="472.0" y2="316" stroke="#d9dee5"/>
+<text x="496.0" y="34.0" font-size="17" fill="#1f2933" font-weight="700" text-anchor="start">New order: A and C swap</text>
+<line x1="554.0" y1="56" x2="554.0" y2="298" stroke="#d9dee5"/>
+<text x="554.0" y="316.0" font-size="12" fill="#5f6b7a" font-weight="400" text-anchor="middle">8:00</text>
+<line x1="646.0" y1="56" x2="646.0" y2="298" stroke="#d9dee5"/>
+<text x="646.0" y="316.0" font-size="12" fill="#5f6b7a" font-weight="400" text-anchor="middle">10:00</text>
+<line x1="738.0" y1="56" x2="738.0" y2="298" stroke="#d9dee5"/>
+<text x="738.0" y="316.0" font-size="12" fill="#5f6b7a" font-weight="400" text-anchor="middle">12:00</text>
+<line x1="830.0" y1="56" x2="830.0" y2="298" stroke="#d9dee5"/>
+<text x="830.0" y="316.0" font-size="12" fill="#5f6b7a" font-weight="400" text-anchor="middle">14:00</text>
+<line x1="922.0" y1="56" x2="922.0" y2="298" stroke="#d9dee5"/>
+<text x="922.0" y="316.0" font-size="12" fill="#5f6b7a" font-weight="400" text-anchor="middle">16:00</text>
+<text x="496.0" y="79.0" font-size="13" fill="#5f6b7a" font-weight="400" text-anchor="start">Room 1</text>
+<text x="496.0" y="111.0" font-size="13" fill="#5f6b7a" font-weight="400" text-anchor="start">Room 2</text>
+<text x="496.0" y="185.0" font-size="13" fill="#5f6b7a" font-weight="400" text-anchor="start">Bed 1</text>
+<text x="496.0" y="217.0" font-size="13" fill="#5f6b7a" font-weight="400" text-anchor="start">Bed 2</text>
+<text x="496.0" y="249.0" font-size="13" fill="#a3acb8" font-weight="400" text-anchor="start">Bed 3</text>
+<text stroke="#ffffff" stroke-width="8" paint-order="stroke" x="738.0" y="249.0" font-size="13" fill="#5f6b7a" font-weight="400" text-anchor="middle">not needed</text>
+<text x="496.0" y="281.0" font-size="13" fill="#a3acb8" font-weight="400" text-anchor="start">Bed 4</text>
+<text stroke="#ffffff" stroke-width="8" paint-order="stroke" x="738.0" y="281.0" font-size="13" fill="#5f6b7a" font-weight="400" text-anchor="middle">not needed</text>
+<text x="496.0" y="156.0" font-size="13" fill="#1f2933" font-weight="700" text-anchor="start">PACU</text>
+<rect x="554.0" y="62" width="69.0" height="24" rx="4" fill="#2f6fb5"/>
+<text x="588.5" y="79.0" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">C</text>
+<rect x="646.0" y="62" width="46.0" height="24" rx="4" fill="#2f6fb5"/>
+<text x="669.0" y="79.0" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">B</text>
+<rect x="715.0" y="62" width="46.0" height="24" rx="4" fill="#2f6fb5"/>
+<text x="738.0" y="79.0" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">A</text>
+<rect x="554.0" y="94" width="23.0" height="24" rx="4" fill="#c9661a"/>
+<text x="565.5" y="111.0" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">D</text>
+<rect x="600.0" y="94" width="69.0" height="24" rx="4" fill="#c9661a"/>
+<text x="634.5" y="111.0" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">E</text>
+<rect x="692.0" y="94" width="92.0" height="24" rx="4" fill="#c9661a"/>
+<text x="738.0" y="111.0" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">F</text>
+<rect x="577.0" y="168" width="107.3" height="24" rx="4" fill="#c9661a" fill-opacity="0.18" stroke="#c9661a" stroke-width="1.5"/>
+<text x="630.7" y="185.0" font-size="14" fill="#c9661a" font-weight="700" text-anchor="middle">D</text>
+<rect x="623.0" y="200" width="38.3" height="24" rx="4" fill="#2f6fb5" fill-opacity="0.18" stroke="#2f6fb5" stroke-width="1.5"/>
+<text x="642.2" y="217.0" font-size="14" fill="#2f6fb5" font-weight="700" text-anchor="middle">C</text>
+<rect x="669.0" y="200" width="107.3" height="24" rx="4" fill="#c9661a" fill-opacity="0.18" stroke="#c9661a" stroke-width="1.5"/>
+<text x="722.7" y="217.0" font-size="14" fill="#c9661a" font-weight="700" text-anchor="middle">E</text>
+<rect x="692.0" y="168" width="46.0" height="24" rx="4" fill="#2f6fb5" fill-opacity="0.18" stroke="#2f6fb5" stroke-width="1.5"/>
+<text x="715.0" y="185.0" font-size="14" fill="#2f6fb5" font-weight="700" text-anchor="middle">B</text>
+<rect x="761.0" y="168" width="92.0" height="24" rx="4" fill="#2f6fb5" fill-opacity="0.18" stroke="#2f6fb5" stroke-width="1.5"/>
+<text x="807.0" y="185.0" font-size="14" fill="#2f6fb5" font-weight="700" text-anchor="middle">A</text>
+<rect x="784.0" y="200" width="107.3" height="24" rx="4" fill="#c9661a" fill-opacity="0.18" stroke="#c9661a" stroke-width="1.5"/>
+<text x="837.7" y="217.0" font-size="14" fill="#c9661a" font-weight="700" text-anchor="middle">F</text>
+<text x="922.0" y="34.0" font-size="17" fill="#2d8a55" font-weight="700" text-anchor="end">2 PACU beds</text>
+</svg>

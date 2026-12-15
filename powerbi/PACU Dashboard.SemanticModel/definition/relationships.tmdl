@@ -1,0 +1,52 @@
+relationship 53e42fbb-fb40-584a-9545-61b5750dfd8b
+	fromColumn: Schedule.ResultSetKey
+	toColumn: ResultSet.ResultSetKey
+
+relationship d4c8a5ec-1683-59e9-883c-e3e3e1eb556b
+	fromColumn: DayResults.ScheduleKey
+	toColumn: Schedule.ScheduleKey
+
+relationship 207edd4e-7c19-5046-892e-2a66af13b582
+	fromColumn: DayResults.Date
+	toColumn: Calendar.Date
+
+relationship 23686ac9-1bfb-586a-ba5f-90906020f091
+	fromColumn: Summary.ScheduleKey
+	toColumn: Schedule.ScheduleKey
+
+relationship 216f510e-c1c3-5b75-bf8c-434ae63bf630
+	fromColumn: Coverage.ScheduleKey
+	toColumn: Schedule.ScheduleKey
+
+relationship 443d326e-1d47-5ae9-affb-f44b0d2850ff
+	fromColumn: TimeOfDay.ScheduleKey
+	toColumn: Schedule.ScheduleKey
+
+relationship e6d67589-8232-5d4b-bd60-9dec17ba85b1
+	fromColumn: BusyDays.ResultSetKey
+	toColumn: ResultSet.ResultSetKey
+
+relationship ac5ad6b4-4db2-56ae-889d-d557499499a7
+	fromColumn: Blocks.Date
+	toColumn: Calendar.Date
+
+relationship 4976ce6a-4f56-5170-940e-7dad1e2dc0ca
+	fromColumn: Blocks.Room
+	toColumn: Room.Room
+
+relationship 5b148b72-4bf8-5e0f-bd7d-f131fd389618
+	fromColumn: Blocks.Service
+	toColumn: Service.Service
+
+relationship a0b2d987-fa37-548c-bfc2-0f1e26ea2b8a
+	fromColumn: Cases.Date
+	toColumn: Calendar.Date
+
+relationship b66d9915-34b3-5a81-a26f-b1e2882a0eb4
+	fromColumn: Cases.Room
+	toColumn: Room.Room
+
+relationship 1ac1ca89-0d24-5c8a-b80d-720201246f2b
+	fromColumn: Census.Date
+	toColumn: Calendar.Date
+

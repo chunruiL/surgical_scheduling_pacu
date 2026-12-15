@@ -1,0 +1,251 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "met_table",
+  "position": {
+    "x": 24,
+    "y": 1644,
+    "z": 17000,
+    "height": 300,
+    "width": 1232,
+    "tabOrder": 17000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Schedule"
+                    }
+                  },
+                  "Property": "Schedule"
+                }
+              },
+              "queryRef": "Schedule.Schedule",
+              "nativeQueryRef": "Schedule"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Summary"
+                    }
+                  },
+                  "Property": "Table: days"
+                }
+              },
+              "queryRef": "Summary.Table: days",
+              "nativeQueryRef": "Table: days",
+              "displayName": "Days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Summary"
+                    }
+                  },
+                  "Property": "Average peak"
+                }
+              },
+              "queryRef": "Summary.Average peak",
+              "nativeQueryRef": "Average peak"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Summary"
+                    }
+                  },
+                  "Property": "Peak SD"
+                }
+              },
+              "queryRef": "Summary.Peak SD",
+              "nativeQueryRef": "Peak SD",
+              "displayName": "SD"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Summary"
+                    }
+                  },
+                  "Property": "Highest peak"
+                }
+              },
+              "queryRef": "Summary.Highest peak",
+              "nativeQueryRef": "Highest peak"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Summary"
+                    }
+                  },
+                  "Property": "Beds 95% of days"
+                }
+              },
+              "queryRef": "Summary.Beds 95% of days",
+              "nativeQueryRef": "Beds 95% of days",
+              "displayName": "Beds, 95% of days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Summary"
+                    }
+                  },
+                  "Property": "Within-day variance"
+                }
+              },
+              "queryRef": "Summary.Within-day variance",
+              "nativeQueryRef": "Within-day variance"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Summary"
+                    }
+                  },
+                  "Property": "Bed hours per day"
+                }
+              },
+              "queryRef": "Summary.Bed hours per day",
+              "nativeQueryRef": "Bed hours per day"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Summary"
+                    }
+                  },
+                  "Property": "Room min past 15:30"
+                }
+              },
+              "queryRef": "Summary.Room min past 15:30",
+              "nativeQueryRef": "Room min past 15:30",
+              "displayName": "Room min past 15:30"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Summary"
+                    }
+                  },
+                  "Property": "Change in average peak"
+                }
+              },
+              "queryRef": "Summary.Change in average peak",
+              "nativeQueryRef": "Change in average peak"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Summary"
+                    }
+                  },
+                  "Property": "Change CI low"
+                }
+              },
+              "queryRef": "Summary.Change CI low",
+              "nativeQueryRef": "Change CI low",
+              "displayName": "95% low"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Summary"
+                    }
+                  },
+                  "Property": "Change CI high"
+                }
+              },
+              "queryRef": "Summary.Change CI high",
+              "nativeQueryRef": "Change CI high",
+              "displayName": "95% high"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Schedule"
+                  }
+                },
+                "Property": "Schedule"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Full table (95% intervals from resampling days)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

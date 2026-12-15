@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "PACU Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "54b4b9b5-ffbf-5ad9-982b-bb770e218a74"
+  }
+}

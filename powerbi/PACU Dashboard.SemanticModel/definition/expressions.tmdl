@@ -1,0 +1,5 @@
+expression DataFolder = "demo" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f8eca6c2-0bd2-5ef2-a979-01de10e409df
+
+	annotation PBI_ResultType = Text
+

@@ -1,0 +1,233 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "sched_cases",
+  "position": {
+    "x": 24,
+    "y": 1614,
+    "z": 15000,
+    "height": 270,
+    "width": 1232,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cases"
+                    }
+                  },
+                  "Property": "Case"
+                }
+              },
+              "queryRef": "Cases.Case",
+              "nativeQueryRef": "Case"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cases"
+                    }
+                  },
+                  "Property": "Procedure"
+                }
+              },
+              "queryRef": "Cases.Procedure",
+              "nativeQueryRef": "Procedure"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cases"
+                    }
+                  },
+                  "Property": "Surgeon"
+                }
+              },
+              "queryRef": "Cases.Surgeon",
+              "nativeQueryRef": "Surgeon"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cases"
+                    }
+                  },
+                  "Property": "Booked position"
+                }
+              },
+              "queryRef": "Cases.Booked position",
+              "nativeQueryRef": "Booked position"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cases"
+                    }
+                  },
+                  "Property": "Model position"
+                }
+              },
+              "queryRef": "Cases.Model position",
+              "nativeQueryRef": "Model position",
+              "displayName": "Our model's position"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cases"
+                    }
+                  },
+                  "Property": "Booked OR min"
+                }
+              },
+              "queryRef": "Cases.Booked OR min",
+              "nativeQueryRef": "Booked OR min"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cases"
+                    }
+                  },
+                  "Property": "Predicted OR min"
+                }
+              },
+              "queryRef": "Cases.Predicted OR min",
+              "nativeQueryRef": "Predicted OR min"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cases"
+                    }
+                  },
+                  "Property": "Actual OR min"
+                }
+              },
+              "queryRef": "Cases.Actual OR min",
+              "nativeQueryRef": "Actual OR min"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cases"
+                    }
+                  },
+                  "Property": "Case: chance of PACU"
+                }
+              },
+              "queryRef": "Cases.Case: chance of PACU",
+              "nativeQueryRef": "Case: chance of PACU",
+              "displayName": "Chance of PACU"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cases"
+                    }
+                  },
+                  "Property": "Predicted PACU min"
+                }
+              },
+              "queryRef": "Cases.Predicted PACU min",
+              "nativeQueryRef": "Predicted PACU min"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cases"
+                    }
+                  },
+                  "Property": "Actual PACU min"
+                }
+              },
+              "queryRef": "Cases.Actual PACU min",
+              "nativeQueryRef": "Actual PACU min"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Cases"
+                  }
+                },
+                "Property": "Case"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cases in this room and day'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

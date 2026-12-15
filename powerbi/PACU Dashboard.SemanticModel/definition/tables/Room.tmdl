@@ -1,0 +1,48 @@
+table Room
+	lineageTag: 47773941-edfc-5d06-b533-429fd319644e
+
+	column Room
+		dataType: string
+		lineageTag: e981368c-0251-5365-84a7-4be5c9c0dec2
+		summarizeBy: none
+		sourceColumn: Room
+
+		annotation SummarizationSetBy = User
+
+	column 'Room label'
+		dataType: string
+		lineageTag: 8be211b0-6194-51a5-9c81-4f45ac9fd10c
+		summarizeBy: none
+		sourceColumn: Room label
+		sortByColumn: 'Room sort'
+
+		annotation SummarizationSetBy = User
+
+	column 'Room sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c8f05ed7-4375-5a24-82fc-d62ca69c6637
+		summarizeBy: none
+		sourceColumn: Room sort
+
+		annotation SummarizationSetBy = User
+
+	partition Room = m
+		mode: import
+		source =
+				let
+				    Demo = Text.Combine({
+				        "C8rPz9UJAhIKOYlJqTkQZnF+UQmXf5BCcGlmSaqCow6MNkQIOunAaCOEoLMOjDZGCLrowGgThKCrDow2RQi66cBoM4Sguw6MNucCAA=="
+				    }),
+				    Content = if Text.Lower(Text.Trim(DataFolder)) = "demo"
+				        then Binary.Decompress(Binary.FromText(Demo, BinaryEncoding.Base64), Compression.Deflate)
+				        else File.Contents(DataFolder & "\Room.csv"),
+				    Source = Csv.Document(Content, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Room", type text}, {"Room label", type text}, {"Room sort", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,101 @@
+table Calendar
+	lineageTag: f593b4fb-0088-52f9-9047-880297bee91e
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 32d5263e-fc71-5811-8240-fa38de161510
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Day
+		dataType: string
+		lineageTag: bb4197e7-3592-5f0e-9ec0-a106d48abe14
+		summarizeBy: none
+		sourceColumn: Day
+		sortByColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	column Weekday
+		dataType: string
+		lineageTag: 75b13c1a-1747-5134-9ff6-4b1ccd541c2c
+		summarizeBy: none
+		sourceColumn: Weekday
+		sortByColumn: 'Weekday number'
+
+		annotation SummarizationSetBy = User
+
+	column 'Weekday number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 29d17b1a-b5c6-5ea9-adde-4a166d069138
+		summarizeBy: none
+		sourceColumn: Weekday number
+
+		annotation SummarizationSetBy = User
+
+	column 'Week start'
+		dataType: dateTime
+		formatString: d mmm
+		lineageTag: 5f2788bb-da0d-56b3-b82e-0839a98c0ac8
+		summarizeBy: none
+		sourceColumn: Week start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Week
+		dataType: string
+		lineageTag: bc789dce-377e-5039-9d7d-08a839a5ff92
+		summarizeBy: none
+		sourceColumn: Week
+		sortByColumn: 'Week start'
+
+		annotation SummarizationSetBy = User
+
+	column 'Month start'
+		dataType: dateTime
+		isHidden
+		formatString: Short Date
+		lineageTag: ce2c1692-bf9b-5815-8129-69c6c0883cfd
+		summarizeBy: none
+		sourceColumn: Month start
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Month
+		dataType: string
+		lineageTag: 65e4a105-e2b7-55c4-b6e3-7b4ab478a621
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month start'
+
+		annotation SummarizationSetBy = User
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Demo = Text.Combine({
+				        "pZnNbtw4EITv+xR6ABlQk+KPjgGCPQTIzUDODjK7XmziLBzPwW8fqmskcUYFL9U+RVFjPij8xBJY+fjwcuo/Prz2X06nf79tf3ZP5x9fT8/61+7Xy8Pzi172n38+vTxebuj1H27ww93g74ZxvtGN3eeH5/mql74aKefnXxh382CbSr/c22Chvz+fuqCwctW798Bi+cW3LiqsXPX+PbDU3z+eu4Qnezz343tguf/z+Z8uK6xc9eEdMBEVIEIMlNlCw7wB51SBOOLAgvMqQTyxYMGNqkFG4sGCCypCAjFhwWWoyExF3nC5ETdBxcRUHMe5QVW4gakw4ERVOGEqDDinKpxjKgy4oCpcICrKbMFh3oCLqsJFosKCS1CRiAoLLkNFJiosuAkqJqLiMG7Ue/Ou6D78d21CR6vYeVzDdLrc22CIJ6ew2oMJhnDyCqstmGCIphFPVjkwwRBMQWG1ARMMsZSZgG1n5UYYQmliAg7DBJEkAzNwnIZEEmEKjtMQSOKYg+M05JEEIkG2PYV5Aw55JJFosOCQR5KIBwsOeSSZiDDgyqdBs9yRtSuzNY9cI84jQjxZOwtuRJaPZO0suIAsD2TtLLiILI/kLbbgJqiYmIppw01tuDKeVfiBqTiKC4jG8hqX79LrrYm3aAHfrdcbmoMJpd2IMNC8ivBKu/FgoEX1EJVWawg49oCm4wZYUgsJ/9BKggmW1UHeOTDBJlUw7RRYYOVjo4E+7BSYaB6B7okCPfRcMs434kYE+kgkWHABOyEQDRZcRKBHIsKCSzCRiAkDbj6JzIEuZO300HPZW0MjziHQHVk7C84jRjxZOwtuRKCPZO0suIRAT+Q11lPKBZcacRkqMlNhwE1QMTEVx3Hz56ao8ANTYcAJIl2YiqO4OH8hZhW++3R+ujIRcVABTcc1LM6w5d4GQ56MCqs9mGBIk6Cw2oIJhiyJeLLKgQmGJEkKqw1YYOUDoZE+EAOybS3MG3CIpXIc2Tuw4BBL5Tyyt2DBIZbEEw8WHGJJRmLCgkMsSWIqtq2FeQMOsVQOJESFAYdYkompOI5ziCU3MBUGHGLJCVNhwKHgdyNR4ba2GvMGHCp+F4gKCw4lv4tEhQWHmt8losKCQ9HvMlFxGJe28uvT+fvV0qXrVqiMa1gC7PsNbCm/Zli9cCbYUn7pk1XLZoIt5dcMqxfNBFvKrxlWv73pusVpgy3lFxFwGLaVX8TAcdpafhEFx2lr+UUcHKet5ddewnUf1IZby6+9BgtuLb/2Hiy4tfzai7DgUMbLREwYcFuXtldx3Qe14dYuba/Cglu7tL0KC27t0vYqLLi1S9ursODWLo2ouKqEmnBbl0ZUGHDo0rwwFUdxeb6nu6L7cP771sRbNP1l+c0N7fKfhUq7EWGgIU8inq1auIyTD2ihW374NgxpkhRWL5sJhizJu1UzwZAk027RLDBBjggU1C9vxknlEkuuEYccKaeRvQMLDjlSTiN7CxYcckQC8WDBIUckEhMWHHJEJqZi2w2Y/z/OIUfKaYSoMOCQI06YCgPuUso7psKAQyvvPFNhwKGWd5GocFvFjHkDDsW8S0SFBYdq3mWiwoJDOe8mosKA86jn/UBUHMD9Bg=="
+				    }),
+				    Content = if Text.Lower(Text.Trim(DataFolder)) = "demo"
+				        then Binary.Decompress(Binary.FromText(Demo, BinaryEncoding.Base64), Compression.Deflate)
+				        else File.Contents(DataFolder & "\Calendar.csv"),
+				    Source = Csv.Document(Content, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Date", type date}, {"Day", type text}, {"Weekday", type text}, {"Weekday number", Int64.Type}, {"Week start", type date}, {"Week", type text}, {"Month start", type date}, {"Month", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

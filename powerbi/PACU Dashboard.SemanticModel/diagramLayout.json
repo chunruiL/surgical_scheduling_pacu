@@ -1,0 +1,191 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1225.1025242143103,
+            "y": 923.06350799742222
+          },
+          "nodeIndex": "Blocks",
+          "nodeLineageTag": "67911c68-fee4-5c80-92b1-94f73a806b62",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 1006.7210642701414
+          },
+          "nodeIndex": "BusyDays",
+          "nodeLineageTag": "a13307b1-eddd-5e45-8c37-c9c926fd2c82",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 814.31669735719811,
+            "y": 705.35340713282017
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "f593b4fb-0088-52f9-9047-880297bee91e",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1104.2708146182665,
+            "y": 565.809664321233
+          },
+          "nodeIndex": "Cases",
+          "nodeLineageTag": "30ee92f7-6c0c-5a40-b9cf-95599dee69b7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 814.291330499294,
+            "y": 449.74612465469272
+          },
+          "nodeIndex": "Census",
+          "nodeLineageTag": "96bf4aeb-5c73-5791-8408-a84ff1005166",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 87.855895429025168,
+            "y": 139.50421959273444
+          },
+          "nodeIndex": "Coverage",
+          "nodeLineageTag": "3a66d8c2-ab47-52d3-883d-41543e30deb5",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 528.95483531296838,
+            "y": 836.06540383309675
+          },
+          "nodeIndex": "DayResults",
+          "nodeLineageTag": "fe82123c-cd75-538a-a777-ce3b39583cca",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 241.13231540789741,
+            "y": 726.22121299494279
+          },
+          "nodeIndex": "ResultSet",
+          "nodeLineageTag": "4a9fe590-52eb-5caf-a672-a22577af08bb",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1422.1205333977323,
+            "y": 715.33020164967093
+          },
+          "nodeIndex": "Room",
+          "nodeLineageTag": "47773941-edfc-5d06-b533-429fd319644e",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 377.12942548368278,
+            "y": 422.1768863028924
+          },
+          "nodeIndex": "Schedule",
+          "nodeLineageTag": "467579f3-0651-5224-b8a4-5b07a014c150",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1515.0424895087704,
+            "y": 1163.7828966187458
+          },
+          "nodeIndex": "Service",
+          "nodeLineageTag": "461a56f2-9aee-527e-a6cf-2b012ccae5ea",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 86.6078721943968,
+            "y": 369.729938718895
+          },
+          "nodeIndex": "Summary",
+          "nodeLineageTag": "6102a64a-770a-530a-9ef7-184c66135efa",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 377.75019152203583,
+            "y": -50
+          },
+          "nodeIndex": "TimeOfDay",
+          "nodeLineageTag": "67819f48-1bb0-52d5-a1be-54366811466f",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

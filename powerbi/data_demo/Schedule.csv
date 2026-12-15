@@ -1,0 +1,24 @@
+ScheduleKey,ResultSetKey,Policy,Schedule,Colour,Sort,Focus
+service|actual,service,actual,As it happened,#95A5A6,0,0
+service|current,service,current,Current practice,#4A90D9,1,1
+service|opt_model,service,opt_model,Our model,#E67E22,6,1
+service|oracle,service,oracle,Hindsight (perfect forecasts),#27AE60,10,1
+surgeon|actual,surgeon,actual,As it happened,#95A5A6,0,0
+surgeon|current,surgeon,current,Current practice,#4A90D9,1,1
+surgeon|opt_model,surgeon,opt_model,Our model,#E67E22,6,1
+surgeon|oracle,surgeon,oracle,Hindsight (perfect forecasts),#27AE60,10,1
+nourgent|actual,nourgent,actual,As it happened,#95A5A6,0,0
+nourgent|current,nourgent,current,Current practice,#4A90D9,1,1
+nourgent|opt_model,nourgent,opt_model,Our model,#E67E22,6,1
+nourgent|oracle,nourgent,oracle,Hindsight (perfect forecasts),#27AE60,10,1
+peakonly|actual,peakonly,actual,As it happened,#95A5A6,0,0
+peakonly|current,peakonly,current,Current practice,#4A90D9,1,1
+peakonly|opt_full,peakonly,opt_full,"Our model, full objective",#F5CBA7,5,1
+peakonly|opt_model,peakonly,opt_model,"Our model, peak + flatness only",#E67E22,6,1
+peakonly|oracle,peakonly,oracle,"Hindsight, peak + flatness only",#27AE60,10,1
+decomp|actual,decomp,actual,As it happened,#95A5A6,0,0
+decomp|current,decomp,current,Current practice,#4A90D9,1,1
+decomp|opt_actualdur,decomp,opt_actualdur,Our model + actual OR durations,#A569BD,8,0
+decomp|opt_actualpacu,decomp,opt_actualpacu,Our model + actual PACU stays,#D4AC0D,9,1
+decomp|opt_model,decomp,opt_model,Our model,#E67E22,6,1
+decomp|oracle,decomp,oracle,Hindsight (perfect forecasts),#27AE60,10,1

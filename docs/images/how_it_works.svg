@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 160" role="img" aria-label="How it works: booked cases, then forecast, optimize and replay" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>How it works: booked cases, then forecast, optimize and replay</title>
+<rect x="0.5" y="0.5" width="979" height="159" rx="10" fill="#ffffff" stroke="#d9dee5"/>
+<rect x="24" y="24" width="206" height="112" rx="8" fill="#5f6b7a" fill-opacity="0.08" stroke="#5f6b7a" stroke-width="1.5"/>
+<text x="40.0" y="58.0" font-size="18" fill="#1f2933" font-weight="700" text-anchor="start">Booked cases</text>
+<text x="40.0" y="88.0" font-size="14" fill="#1f2933" font-weight="400" text-anchor="start">Procedure, booked time,</text>
+<text x="40.0" y="109.0" font-size="14" fill="#1f2933" font-weight="400" text-anchor="start">room and service</text>
+<rect x="266" y="24" width="206" height="112" rx="8" fill="#2f6fb5" fill-opacity="0.08" stroke="#2f6fb5" stroke-width="1.5"/>
+<text x="282.0" y="58.0" font-size="18" fill="#2f6fb5" font-weight="700" text-anchor="start">1  Forecast</text>
+<text x="282.0" y="88.0" font-size="14" fill="#1f2933" font-weight="400" text-anchor="start">OR time, chance of PACU,</text>
+<text x="282.0" y="109.0" font-size="14" fill="#1f2933" font-weight="400" text-anchor="start">time in PACU</text>
+<path d="M235 80.0 h20 m-7 -6 l7 6 l-7 6" fill="none" stroke="#5f6b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="508" y="24" width="206" height="112" rx="8" fill="#c9661a" fill-opacity="0.08" stroke="#c9661a" stroke-width="1.5"/>
+<text x="524.0" y="58.0" font-size="18" fill="#c9661a" font-weight="700" text-anchor="start">2  Optimize</text>
+<text x="524.0" y="88.0" font-size="14" fill="#1f2933" font-weight="400" text-anchor="start">Best order of the cases</text>
+<text x="524.0" y="109.0" font-size="14" fill="#1f2933" font-weight="400" text-anchor="start">inside each block</text>
+<path d="M477 80.0 h20 m-7 -6 l7 6 l-7 6" fill="none" stroke="#5f6b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="750" y="24" width="206" height="112" rx="8" fill="#2d8a55" fill-opacity="0.08" stroke="#2d8a55" stroke-width="1.5"/>
+<text x="766.0" y="58.0" font-size="18" fill="#2d8a55" font-weight="700" text-anchor="start">3  Replay</text>
+<text x="766.0" y="88.0" font-size="14" fill="#1f2933" font-weight="400" text-anchor="start">Compare the PACU beds</text>
+<text x="766.0" y="109.0" font-size="14" fill="#1f2933" font-weight="400" text-anchor="start">with the current order</text>
+<path d="M719 80.0 h20 m-7 -6 l7 6 l-7 6" fill="none" stroke="#5f6b7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

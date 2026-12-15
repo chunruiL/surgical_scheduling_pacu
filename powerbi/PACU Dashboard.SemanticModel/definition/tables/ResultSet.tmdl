@@ -1,0 +1,73 @@
+table ResultSet
+	lineageTag: 4a9fe590-52eb-5caf-a672-a22577af08bb
+
+	column ResultSetKey
+		dataType: string
+		isHidden
+		lineageTag: 4e00f18a-3696-5bff-b3d9-345ef0738629
+		summarizeBy: none
+		sourceColumn: ResultSetKey
+
+		annotation SummarizationSetBy = User
+
+	column 'Result set'
+		dataType: string
+		lineageTag: 4f6a5aee-1ba3-59e4-9f22-41b82ea32b78
+		summarizeBy: none
+		sourceColumn: Result set
+		sortByColumn: Sort
+
+		annotation SummarizationSetBy = User
+
+	column About
+		dataType: string
+		lineageTag: 23a581c3-83db-5702-9481-9821421d5cf8
+		summarizeBy: none
+		sourceColumn: About
+
+		annotation SummarizationSetBy = User
+
+	column Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a8c15941-4748-5663-8397-e4f5acd3a2ab
+		summarizeBy: none
+		sourceColumn: Sort
+
+		annotation SummarizationSetBy = User
+
+	column Period
+		dataType: string
+		lineageTag: a5c879d1-a778-5e28-8a85-be76a3e4e1f7
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = User
+
+	column Data
+		dataType: string
+		lineageTag: 84ed1a95-4847-51f9-b1b6-b7cedb25d976
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = User
+
+	partition ResultSet = m
+		mode: import
+		source =
+				let
+				    Demo = Text.Combine({
+				        "pVM7bhsxEO19ioEaS8hIkCXDRVIJcRcYMiQEqSlyVkuLSwrkUM52uUMOkz5HyUky+zMsB3Gjipj/e2+GG0rZ8Zb4C9W4aQ1IxLjahcy4DZHxkaINBu8Vq6tE8WQ14bZ7YeeCPiQYV8r6Ca46G2wCBTF7CAUET9BXXScgR5rtiUCrRAmsbxJDqKZG1Z+AyyEghcrXzWM5QcpxT8EnCXrYERwzt6VNRjQUZzjHm8UdPBMdpFGC37/gQUVYzJdz+PPjJ6zyvjXwnqrQRCtlaJqP3bSrvj9uu7dnhWvvaiClywGAEAjPfmCmBRHp/IpODy9Si4rMDG8uwuVDM9czjs71Ruj8/dgoxScyI/xWKp7a4uN5eHyU/UXLNcxl5u1kyIcihqrV3MhqQQpsJFfPcHER6COpQxDl5G7UAT5A4RR7SiLd7qlffhOGsTSVdg+qnuBofaLItiLsrqGw3qZSFmwG6afaKfEwxSr9S+CldXdDL9BlSzJFl90cBE/fGTi0SUV27gxT602qavSo02yES7xb/l8GafieDIZ0qI6yEiv3U4RI4magGEOUTBYi6Y0EWQLBkIO94OnQKM1ZOVhvwOSo2DZ/oNVW7v51wuPq81dI3FKW8LsqCLHbS4j9BQ=="
+				    }),
+				    Content = if Text.Lower(Text.Trim(DataFolder)) = "demo"
+				        then Binary.Decompress(Binary.FromText(Demo, BinaryEncoding.Base64), Compression.Deflate)
+				        else File.Contents(DataFolder & "\ResultSet.csv"),
+				    Source = Csv.Document(Content, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"ResultSetKey", type text}, {"Result set", type text}, {"About", type text}, {"Sort", Int64.Type}, {"Period", type text}, {"Data", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

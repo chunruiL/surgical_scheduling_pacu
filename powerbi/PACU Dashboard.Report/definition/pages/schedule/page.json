@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "schedule",
+  "displayName": "Schedule",
+  "displayOption": "FitToWidth",
+  "height": 1900,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "sched_calendar",
+      "target": "sched_timeline_happened",
+      "type": "DataFilter"
+    },
+    {
+      "source": "sched_calendar",
+      "target": "sched_timeline_model",
+      "type": "DataFilter"
+    }
+  ]
+}

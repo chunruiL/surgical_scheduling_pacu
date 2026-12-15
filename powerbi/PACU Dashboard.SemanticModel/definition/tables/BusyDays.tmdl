@@ -1,0 +1,117 @@
+table BusyDays
+	lineageTag: a13307b1-eddd-5e45-8c37-c9c926fd2c82
+
+	measure 'Gain by busyness' =
+			VAR rs = SELECTEDVALUE ( ResultSet[ResultSetKey], "service" )
+			RETURN
+			    CALCULATE ( AVERAGE ( BusyDays[Change in peak] ), ResultSet[ResultSetKey] = rs )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Results
+		lineageTag: 6464e719-0b12-54c3-ba29-121f13283d98
+
+	measure 'Gain by busyness: 95% low' =
+			VAR rs = SELECTEDVALUE ( ResultSet[ResultSetKey], "service" )
+			RETURN
+			    CALCULATE ( AVERAGE ( BusyDays[CI low] ), ResultSet[ResultSetKey] = rs )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Results
+		lineageTag: c93d02ac-49fc-5fb4-8e4d-1662852abcff
+
+	measure 'Gain by busyness: 95% high' =
+			VAR rs = SELECTEDVALUE ( ResultSet[ResultSetKey], "service" )
+			RETURN
+			    CALCULATE ( AVERAGE ( BusyDays[CI high] ), ResultSet[ResultSetKey] = rs )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Results
+		lineageTag: caaa050f-70e5-5b44-9107-da3726e11b8e
+
+	measure 'Gain by busyness: days' =
+			VAR rs = SELECTEDVALUE ( ResultSet[ResultSetKey], "service" )
+			RETURN
+			    CALCULATE ( SUM ( BusyDays[Days] ), ResultSet[ResultSetKey] = rs )
+		formatString: 0
+		displayFolder: Results
+		lineageTag: 734b7210-cbf9-567a-a81c-5adb10104c4c
+
+	column ResultSetKey
+		dataType: string
+		isHidden
+		lineageTag: 1a283b34-4e0b-52f7-8fc3-0e41a28271d6
+		summarizeBy: none
+		sourceColumn: ResultSetKey
+
+		annotation SummarizationSetBy = User
+
+	column Band
+		dataType: string
+		lineageTag: ac4aa4f4-4b99-5c03-8913-552e225286d3
+		summarizeBy: none
+		sourceColumn: Band
+		sortByColumn: 'Band sort'
+
+		annotation SummarizationSetBy = User
+
+	column 'Band sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 619e0dcc-c0a7-53ec-b320-1224bbfb714c
+		summarizeBy: none
+		sourceColumn: Band sort
+
+		annotation SummarizationSetBy = User
+
+	column 'Change in peak'
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 536e99ed-21f9-505e-b691-d2207d47e00a
+		summarizeBy: none
+		sourceColumn: Change in peak
+
+		annotation SummarizationSetBy = User
+
+	column 'CI low'
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 6b416283-eab1-5c93-817e-1d5c2f5cda0a
+		summarizeBy: none
+		sourceColumn: CI low
+
+		annotation SummarizationSetBy = User
+
+	column 'CI high'
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 21579697-b25f-5e5f-9092-f9ea3a7d6a18
+		summarizeBy: none
+		sourceColumn: CI high
+
+		annotation SummarizationSetBy = User
+
+	column Days
+		dataType: int64
+		formatString: 0
+		lineageTag: dda48834-4c1a-5a40-a550-80216ca3cb3e
+		summarizeBy: none
+		sourceColumn: Days
+
+		annotation SummarizationSetBy = User
+
+	partition BusyDays = m
+		mode: import
+		source =
+				let
+				    Demo = Text.Combine({
+				        "hZNLbtwwDIb3cwofgDH40IPaNt0U3bUnGCTGzKBTOxhPWsyu2657hfZiOUn1MGzZaVALsGWSovj9lD514/P5+rm7fuxu8G7fP+ZXMw6XK9wf9/2ha05989Ttv8D9h+Y8fE+f4+lwhPf727gbu8u300MHLz9/Nw4QsGW4w1bixAHh7PcvP34pUPKxX49kM/+w4cbGYO2cL8R8hJA3C6LeW0vIaFApLqaWVJwX4yZfCnPrOAYTqvL/NEQgcMdtIFc/ca205pWNW7ZAvBufL4du6CsBJG1GceKzAJO/EoB0PYpiG2NSEBGNnYenDJdEmHLWItQKOGGXRJh/rKAjzoWtgqxQVmFmWFRYAxdib1PWjN0PaU1/fbPxc0AFLoRijLK36hhdKPV4NiQ+FGe2UXRqcHbyKVhd8i3QscvoRDl49SwGjSRb/LKNYIGMBnG5KkW1dSwYXxMs1K+aEHsvbjU0xWGoBwHRLl2RoT/fakXyuYvvqEl86xJTX4ccZDcnLHV/Y3IG2Cwp6uYrO1QXrLNMXmI9UYcyk6iK8dHP5ZqtImNCqetedMiHnjj3u5T+2D0MX5/qY+5t6VXCU1/F1HCoUj/mLdZ1mEhCndL9D3TNmbe1G/jEOQMslIkschbMTPAX"
+				    }),
+				    Content = if Text.Lower(Text.Trim(DataFolder)) = "demo"
+				        then Binary.Decompress(Binary.FromText(Demo, BinaryEncoding.Base64), Compression.Deflate)
+				        else File.Contents(DataFolder & "\BusyDays.csv"),
+				    Source = Csv.Document(Content, [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"ResultSetKey", type text}, {"Band", type text}, {"Band sort", Int64.Type}, {"Change in peak", type number}, {"CI low", type number}, {"CI high", type number}, {"Days", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,6 @@
+ResultSetKey,Result set,About,Sort,Period,Data
+service,Service blocks (main),A block is a run of one service's elective cases in a room-day; the cases of any of its surgeons can be put in any order.,0,126 weekdays · Mar 2030 – Aug 2030,Demo · made-up cases
+surgeon,Surgeon blocks,Only each surgeon's own run of consecutive cases can be reordered.,1,126 weekdays · Mar 2030 – Aug 2030,Demo · made-up cases
+nourgent,"Service blocks, urgent cases removed",What-if: urgent cases (priority 0–4) removed from the data entirely.,2,126 weekdays · Mar 2030 – Aug 2030,Demo · made-up cases
+peakonly,Peak + flatness objective only (Mar–May),"Overtime, room-finish and surgeon-clash terms removed from the objective; the weekdays of March–May, next to the full objective on the same days.",3,63 weekdays · Mar 2030 – May 2030,Demo · made-up cases
+decomp,Which forecast error matters (Mar–May),"Our model given the actual OR durations only, or the actual PACU stays only; the weekdays of March–May.",4,63 weekdays · Mar 2030 – May 2030,Demo · made-up cases
