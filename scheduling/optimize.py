@@ -6,7 +6,7 @@ consecutive cases by one surgeon in the room's booked order); with block_by="ser
 service block (a run of consecutive cases of one SERVICE_CATEGORY, any of its surgeons).
 Blocks keep their booked order and never start before their booked start; cases run back to
 back with the room's planned turnover. The decision is the order of the cases inside each
-block. Formulation in README.md.
+block. Formulation in README.md (Full model).
 
 Two equivalent CP-SAT models:
   method="perm" (default)  one Boolean per candidate order of each block (all orders for

@@ -1,16 +1,33 @@
-# PACU-aware OR sequencing
+# How the optimizer works
 
-For each weekday, the optimizer reorders the elective cases inside their blocks, using forecasts only.
-Every schedule is then replayed with what actually happened to the cases and compared on PACU beds.
-The forecasts come from `models/forecaster.pkl`; the cases are made up (see
-[`../demo/make_demo.py`](../demo/make_demo.py)).
+For each weekday, the optimizer finds the order of the planned cases that needs the fewest PACU beds.
 
-A **block** is a run of consecutive elective cases in a room on a day: of one service
-(`block_by="service"`, the main setting) or of one surgeon (`block_by="surgeon"`).
+- A **block** is one service's run of cases in a room. Only the order inside a block can change.
+- Rooms, days, the time each list starts and urgent cases stay as they are.
 
-## Optimization model
+## What it aims for
 
-Each weekday is solved separately. Time is in minutes; the PACU census is aggregated to 5-minute slots.
+It uses forecasts only, and looks for the order with the lowest total penalty:
+
+| Goal | Penalty |
+|---|---|
+| Low peak of expected PACU patients | 1,000 per bed |
+| Steady PACU through the day | 1 per squared patient count, every 5 minutes |
+| Rooms finish by 15:30 | 20 per minute late |
+| Rooms finish early | 2 per minute |
+| No surgeon in two rooms at once | 500 per 5 minutes of overlap |
+
+It is solved with Google OR-Tools (CP-SAT) in a few seconds per day.
+
+## How the orders are compared
+
+Each order is replayed with the surgery and PACU times that happened, under the same rules for every order.
+The main assumption is that a patient's PACU time does not depend on the order of the cases.
+
+<details>
+<summary>Full model</summary>
+
+Each weekday is solved separately. Time is in minutes; the PACU count uses 5-minute slots.
 
 **Sets.** Rooms r with scheduled cases; in each room the surgeon blocks b = 1..B_r (maximal runs
 of consecutive cases by the same surgeon in the booked order); cases J_b; candidate orders
@@ -68,7 +85,10 @@ warm start (coordinate descent: give each block, in turn, the order that minimis
 objective with the other blocks fixed, until nothing improves) is passed to CP-SAT as a
 complete hint and is also the fallback if CP-SAT returns no solution in time.
 
-## Replay
+</details>
+
+<details>
+<summary>Full replay rules</summary>
 
 Each schedule is built from predictions only, then replayed with what actually happened
 (`simulate.py`, identical rules for every policy, including the current order):
@@ -87,16 +107,14 @@ Each schedule is built from predictions only, then replayed with what actually h
 * census = every actual stay of every non-replayed case (urgent, add-on, off-hours, other
   days: the fixed background) + the replayed stays of the day's scheduled cases.
 
-**Key assumption:** a patient's PACU length is the same whatever the order.
+</details>
 
-## Run
+<details>
+<summary>Files and commands</summary>
 
 ```bash
-python demo/make_demo.py                                   # everything, for all five result sets
-python -m scheduling.evaluate --help                       # one run, with its options
-python -m scheduling.evaluate --tag _try --param block_by=service \
-    --predictions demo/derived/pacu_predictions.csv --policies actual,current,opt,oracle \
-    --days 2030-05-15,2030-05-16
+python demo/make_demo.py                   # all results
+python -m scheduling.evaluate --help       # one run, with its options
 ```
 
 | Module | What it does |
@@ -108,3 +126,5 @@ python -m scheduling.evaluate --tag _try --param block_by=service \
 | `simulate.py`, `census.py` | replay; patients in PACU by minute |
 | `evaluate.py`, `combine_results.py` | runs the comparison, writes the summaries |
 | `app_api.py` | functions the apps use |
+
+</details>
