@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-DEMO_TAG = " <span class='demo'>demo · made-up cases</span>"
+DEMO_TAG = " <span class='demo'>demo only</span>"
 
 from scheduling import config as C  # noqa: E402
 from scheduling.census import census as _census  # noqa: E402

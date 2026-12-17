@@ -41,12 +41,14 @@ For Power BI (Windows), open `powerbi/PACU Dashboard.pbip` and click **Refresh**
 
 Each bar is one service's cases in a room. ↻ means the model changes their order.
 
+![A 25-second tour: open a block, compare the two orders, then see the overall results](docs/images/dashboard_tour.gif)
+
+<details>
+<summary>Screenshots</summary>
+
 ![The room schedule for one week](docs/images/dashboard_calendar.png)
 
 ![Headline results and beds needed](docs/images/dashboard_metrics.png)
-
-<details>
-<summary>More screenshots</summary>
 
 ![One block in both orders, and the patients in PACU through the day](docs/images/dashboard_block.png)
 

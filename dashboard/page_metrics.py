@@ -57,7 +57,7 @@ def render():
                 f"{peaks.index.min():%b %Y} – {peaks.index.max():%b %Y}</p>", unsafe_allow_html=True)
 
     # ── Headline ────────────────────────────────────────────────────────────────
-    a1, a2, a3, a4 = st.columns(4)
+    a1, a2, a3 = st.columns(3)
     a1.metric("Average daily PACU peak", f"{cur['peak_mean']:.2f} → {opt['peak_mean']:.2f}",
               delta=f"{opt['d_peak_mean']:+.2f} beds", delta_color="inverse",
               help=f"Current practice → our model. 95% interval of the change: {opt['d_peak_ci_lo']:+.2f} to "
@@ -65,20 +65,15 @@ def render():
     a2.metric("Beds for 95% of days", f"{int(cur['beds_95pct_days'])} → {int(opt['beds_95pct_days'])}",
               help="Smallest number of beds that covers the daily peak on 95% of days.")
     a3.metric("Beds on the busiest day", f"{int(cur['beds_100pct_days'])} → {int(opt['beds_100pct_days'])}")
-    a4.metric("Days our model lowers the peak", f"{opt['days_lower']:.0%}",
+    b1, b2, b3 = st.columns(3)
+    b1.metric("Days our model lowers the peak", f"{opt['days_lower']:.0%}",
               help=f"Lower on {opt['days_lower']:.0%} of days, the same on "
                    f"{1 - opt['days_lower'] - opt['days_higher']:.0%}, higher on {opt['days_higher']:.0%}.")
-    b1, b2, b3, b4 = st.columns(4)
-    b1.metric("Hindsight: average daily peak", f"{ora['peak_mean']:.2f}", delta=f"{ora['d_peak_mean']:+.2f} beds",
+    b2.metric("Hindsight: average daily peak", f"{ora['peak_mean']:.2f}", delta=f"{ora['d_peak_mean']:+.2f} beds",
               delta_color="inverse", help="Ordering with perfect forecasts of durations and PACU stays.")
-    b2.metric("Share of the hindsight gain reached", f"{opt['d_peak_mean'] / ora['d_peak_mean']:.0%}",
-              help="Our model's reduction divided by the hindsight reduction.")
     b3.metric("Within-day variance of the PACU count", f"{cur['var_7_21_mean']:.2f} → {opt['var_7_21_mean']:.2f}",
               delta=f"{opt['d_var_mean']:+.2f}", delta_color="inverse",
               help="Variance of patients in PACU between 07:00 and 21:00, averaged over days: lower = smoother.")
-    b4.metric("Room time past 15:30, per day", f"{cur['overtime_min_mean']:.0f} → {opt['overtime_min_mean']:.0f} min",
-              delta=f"{change:+d} min" if (change := round(opt["d_overtime_mean"])) else None, delta_color="inverse",
-              help="Summed over rooms; the price of the new order.")
     with st.expander("How these numbers are calculated"):
         _method()
 
