@@ -45,7 +45,7 @@ _BG_CACHE = {}
 HORIZON_MIN = 30 * 60
 
 
-def background_profile(cases: pd.DataFrame, slot: int = 5, start="2029-03-01", end=C.CUTOFF,
+def background_profile(cases: pd.DataFrame, slot: int = 5, start="2025-03-01", end=C.CUTOFF,
                        hours: int = 30) -> np.ndarray:
     """Mean PACU census (beds) of everything except the day's movable electives, per slot
     from 00:00 over `hours`, averaged over training weekdays with electives in [start, end)."""

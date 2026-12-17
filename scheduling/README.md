@@ -1,6 +1,6 @@
 # How the optimizer works
 
-For each weekday, the optimizer finds the order of the planned cases that needs the fewest PACU beds.
+For each weekday, the optimizer looks for the order of the planned cases that needs the fewest PACU beds.
 
 - A **block** is one service's run of cases in a room. Only the order inside a block can change.
 - Rooms, days, the time each list starts and urgent cases stay as they are.
