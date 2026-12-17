@@ -17,7 +17,7 @@ When several surgeries end together, the PACU fills up. Changing only the **orde
 
 - **Models:** trained on real cases from one hospital. They store only group values from at least 10 patients each.
 - **Cases and schedules shown:** all made up.
-- **Model error scores:** measured on real cases.
+- **Model scores in the predictor app:** measured on real cases.
 
 Research project, University of Waterloo. Not for clinical use.
 
@@ -31,6 +31,13 @@ streamlit run app.py                        # PACU time predictor
 cd dashboard && streamlit run app.py        # scheduling dashboard
 ```
 
+Or use [uv](https://docs.astral.sh/uv/), which gets Python 3.11 and the packages for you. For the scheduling dashboard:
+
+```bash
+cd dashboard
+uv run -p 3.11 --with-requirements ../requirements.txt streamlit run app.py
+```
+
 For Power BI (Windows), open `powerbi/PACU Dashboard.pbip` and click **Refresh**.
 
 ## PACU time predictor
@@ -42,10 +49,8 @@ Before surgery, it estimates how many minutes a patient will stay in the PACU.
 - **Model:** the average of three machine-learning models: XGBoost, histogram gradient boosting and random
   forest. Each one learned from past cases and works like a large set of flowcharts: simple yes/no questions,
   such as "Is the surgery booked for more than an hour?", lead to an estimate.
-- **Accuracy:** off by about 38 minutes on average, against 39 when using the procedure's usual time. Recovery
-  varies a lot between patients, so treat it as a guide.
 
-![A prediction: 98 minutes in PACU for a same-day knee replacement](docs/images/predictor.png)
+Recovery varies a lot between patients, so treat the estimate as a guide.
 
 ## Scheduling optimizer
 
