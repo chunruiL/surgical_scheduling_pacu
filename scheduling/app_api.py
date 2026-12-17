@@ -3,13 +3,13 @@ scheduling/app_api.py  -  Functions for a Streamlit tab (no Streamlit import her
 
 Precomputed (after `python -m scheduling.evaluate ...`; `tag` picks a result set, e.g. "_service"):
     days, summary = load_results("test", tag)     per-day metrics, policy summary table
-    view = day_view("2030-05-15", ["current", "opt_model"])
+    view = day_view("2026-05-13", ["current", "opt_model"])
     gantt_figure(view["cases"], "opt_model")      plotly OR Gantt (rooms x time)
     census_figure(view["census"])                 plotly PACU census curves
     daily_peaks_figure(days, ["current", "opt_model", "oracle"])
 
 Live (solves one day, ~15 s):
-    view = live_day("2030-05-15", "demo/derived/pacu_predictions.csv")
+    view = live_day("2026-05-13", "demo/derived/pacu_predictions.csv")
 """
 
 import numpy as np

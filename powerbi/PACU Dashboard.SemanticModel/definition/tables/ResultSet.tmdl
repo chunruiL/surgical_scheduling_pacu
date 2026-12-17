@@ -58,7 +58,7 @@ table ResultSet
 		source =
 				let
 				    Demo = Text.Combine({
-				        "pVM7bhsxEO19ioEaS8hIkCXDRVIJcRcYMiQEqSlyVkuLSwrkUM52uUMOkz5HyUky+zMsB3Gjipj/e2+GG0rZ8Zb4C9W4aQ1IxLjahcy4DZHxkaINBu8Vq6tE8WQ14bZ7YeeCPiQYV8r6Ca46G2wCBTF7CAUET9BXXScgR5rtiUCrRAmsbxJDqKZG1Z+AyyEghcrXzWM5QcpxT8EnCXrYERwzt6VNRjQUZzjHm8UdPBMdpFGC37/gQUVYzJdz+PPjJ6zyvjXwnqrQRCtlaJqP3bSrvj9uu7dnhWvvaiClywGAEAjPfmCmBRHp/IpODy9Si4rMDG8uwuVDM9czjs71Ruj8/dgoxScyI/xWKp7a4uN5eHyU/UXLNcxl5u1kyIcihqrV3MhqQQpsJFfPcHER6COpQxDl5G7UAT5A4RR7SiLd7qlffhOGsTSVdg+qnuBofaLItiLsrqGw3qZSFmwG6afaKfEwxSr9S+CldXdDL9BlSzJFl90cBE/fGTi0SUV27gxT602qavSo02yES7xb/l8GafieDIZ0qI6yEiv3U4RI4magGEOUTBYi6Y0EWQLBkIO94OnQKM1ZOVhvwOSo2DZ/oNVW7v51wuPq81dI3FKW8LsqCLHbS4j9BQ=="
+				        "pVM7bhsxEO19ioGaSMhIkGXDRVIJcRcYMiQEqSlyVsuISy7IoZztcoccJn2OkpNk9mdYDuJGFTH/994Mt5Sy4x3xZ2pw2xmQiHG9D5lxFyLjI0UbDN4rVleJ4slqwl3/wt4FfUwwrZT1M1z3NtgECmL2EAoInmCoepeAHGm2JwKtEiWwvk0MoZob1XwELseAFCrftI/lBCnHAwWfJOhhT1Bn7krbjGgoLnCJ16s7eCI6SqMEv3/Bg4qwWorzz4+fsM6HzsB7qkIbrZShea77aVdDf9z178AKN941QEqXIwAhEJ78yEwLItL5BZ0BXqQOFZkFXl+Ey4d2rmecnOuN0PuHsVGKT2Qm+LVUPLfFh/PwtJb9RcsNLGXm7WzMhyKGqtPcyGpBCmwk1yxwdRHomtQxiHJyN+oI76Fwij0lkW7/bVh+G4apNJV2D6qZ4WRzosi2IuyvobDeplIWbEbp59op8TDFKv1L4Ll1f0PP0GVLMkWX/RwET98ZOHRJRXbuDFPnTapq9WjSYoI3eHfzfxmk4VsyGNKhqmUlVu6nCJHEzUAxhiiZLETSKwmyBIIhBwfB06NRmrNysNmCyVGxbf9Ap63c/cuEx/WnL5C4oyzhN1UQYreXEPsL"
 				    }),
 				    Content = if Text.Lower(Text.Trim(DataFolder)) = "demo"
 				        then Binary.Decompress(Binary.FromText(Demo, BinaryEncoding.Base64), Compression.Deflate)

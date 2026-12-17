@@ -3,8 +3,7 @@ demo/make_demo.py  -  Applies the trained models to a made-up operating-room dep
 
 1. Book     invents a department (7 rooms, a weekly room schedule drawn at random, surgeons, urgent
             add-ons) and books made-up patients into it. Only the procedure names and their usual
-            booked times come from the models' files. It is set in 2030 so it cannot be mistaken for
-            a real one.
+            booked times come from the models' files. The dates are in 2026.
 2. Forecast models/forecaster.pkl predicts each case's OR time, chance of PACU and PACU stay.
 3. Happen   what "actually" happens to each case is drawn at random around its forecast, with invented
             differences between procedures and surgeons that the models do not know about.
@@ -37,7 +36,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-RNG = np.random.default_rng(2030)
+RNG = np.random.default_rng(2030)      # any fixed number: makes the cases repeatable
 
 # service -> procedures the models know, with an invented mix (weight)
 PROCS = {
@@ -73,19 +72,19 @@ P_ADMIT = {"JOINTS": .5, "GENERAL": .2, "GYN": .2, "URO": .15}                  
 # room -> Mon..Fri; a day is one service or (service, window) parts
 FULL, AM, PM = ("08:00", "15:30"), ("08:00", "11:45"), ("12:15", "15:30")
 MSS = {
-    "OR Suite A": ["GYN", "GENERAL", [("ENT", AM), ("JOINTS", PM)], "SPORTS", [("GYN", AM), ("JOINTS", PM)]],
-    "OR Suite B": ["JOINTS", "GENERAL", "GENERAL", "GENERAL", "EYE"],
-    "OR Suite C": ["PLASTICS", "SPORTS", "JOINTS", "URO", "JOINTS"],
-    "OR Suite D": ["SPORTS", "EYE", "PLASTICS", "EYE", [("ENT", AM), ("EYE", PM)]],
-    "OR Suite E": ["GYN", "GENERAL", "GYN", "URO", "GENERAL"],
-    "OR Suite F": ["URO", [("GENERAL", AM), ("JOINTS", PM)], "SPORTS", "ENT", [("GENERAL", AM), ("JOINTS", PM)]],
-    "OR Suite G": ["JOINTS", "URO", "SPORTS", "JOINTS", "JOINTS"],
+    "OR A": ["GYN", "GENERAL", [("ENT", AM), ("JOINTS", PM)], "SPORTS", [("GYN", AM), ("JOINTS", PM)]],
+    "OR B": ["JOINTS", "GENERAL", "GENERAL", "GENERAL", "EYE"],
+    "OR C": ["PLASTICS", "SPORTS", "JOINTS", "URO", "JOINTS"],
+    "OR D": ["SPORTS", "EYE", "PLASTICS", "EYE", [("ENT", AM), ("EYE", PM)]],
+    "OR E": ["GYN", "GENERAL", "GYN", "URO", "GENERAL"],
+    "OR F": ["URO", [("GENERAL", AM), ("JOINTS", PM)], "SPORTS", "ENT", [("GENERAL", AM), ("JOINTS", PM)]],
+    "OR G": ["JOINTS", "URO", "SPORTS", "JOINTS", "JOINTS"],
 }
-TRAIN_DAYS = pd.bdate_range("2030-01-07", "2030-02-22")      # before config.CUTOFF: sets the planned turnovers
-TEST_DAYS = pd.bdate_range("2030-03-04", "2030-08-30")       # the six months the dashboards show
+TRAIN_DAYS = pd.bdate_range("2026-01-05", "2026-02-20")      # before config.CUTOFF: sets the planned turnovers
+TEST_DAYS = pd.bdate_range("2026-03-02", "2026-08-28")       # the six months the dashboards show
 HOLIDAYS = {pd.Timestamp(d) for d in                         # no elective lists
-            ["2030-04-19", "2030-05-20", "2030-07-01", "2030-08-05"]}
-SUBSET_END = "2030-05-31"      # the peak + flatness and forecast-error sets use March-May only
+            ["2026-04-17", "2026-05-18", "2026-06-29", "2026-08-03"]}
+SUBSET_END = "2026-05-29"      # the peak + flatness and forecast-error sets use March-May only
 
 
 def _t(day, hhmm):
@@ -134,7 +133,7 @@ def book_cases(days, usual_booked: dict) -> pd.DataFrame:
                         sched = sched + pd.Timedelta(minutes=usual_booked[p] + 20)
         for _ in range(RNG.poisson(1.0)):                          # urgent cases and same-day add-ons
             svc, p = URGENT[RNG.choice(len(URGENT))]
-            room = RNG.choice(["OR Suite B", "OR Suite E", "Add On"], p=[.35, .35, .3])
+            room = RNG.choice(["OR B", "OR E", "Add On"], p=[.35, .35, .3])
             sched = (_t(day, "09:00") + pd.Timedelta(minutes=float(RNG.uniform(0, 540)))).floor("min")
             prio = int(RNG.choice([1, 2, 3, 4], p=[.15, .3, .3, .25]))
             rows.append(_booking(day, room, svc, RNG.choice(surgeons[svc]), p, prio, sched, usual_booked[p]))

@@ -22,9 +22,9 @@ DEMO_TAG = " <span class='demo'>demo · made-up cases</span>"
 from scheduling import config as C  # noqa: E402
 from scheduling.census import census as _census  # noqa: E402
 
-ROOMS = [f"OR Suite {c}" for c in "ABCDEFG"]
+ROOMS = [f"OR {c}" for c in "ABCDEFG"]
 MAIN_TAG = "_service"
-OPEN_WEEK = "2030-07-29"                          # a typical week: its change is the closest to the average
+OPEN_WEEK = "2026-07-27"                          # a typical week: its change is the closest to the average
 
 # ── Colours ─────────────────────────────────────────────────────────────────────
 # Dark theme, in the style of the main app (tabs/): Streamlit dark, blue accent #4A90D9.

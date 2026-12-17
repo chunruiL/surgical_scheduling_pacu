@@ -1,0 +1,3 @@
+# Python cache files (they contain local folder paths)
+__pycache__/
+*.pyc

@@ -45,9 +45,9 @@ MODEL_PREDICTIONS = DERIVED / "pacu_predictions.csv"           # one forecast pe
 BASELINE_PREDICTIONS = DERIVED / "pacu_predictions_baseline.csv"
 
 # Same split as the PACU time predictor (train_and_save.py)
-CUTOFF = "2030-03-01"          # training = scheduled before this date
-TEST_START = "2030-03-01"
-TEST_END = "2030-08-31"        # inclusive
+CUTOFF = "2026-03-01"          # training = scheduled before this date
+TEST_START = "2026-03-01"
+TEST_END = "2026-08-31"        # inclusive
 
 MAX_PACU_MIN = 1440            # PACU stays must be in (0, 1440] minutes
 MIN_GROUP = 5                  # baseline: a procedure needs >= 5 training cases

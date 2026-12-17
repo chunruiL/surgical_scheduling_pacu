@@ -33,7 +33,7 @@ table Room
 		source =
 				let
 				    Demo = Text.Combine({
-				        "C8rPz9UJAhIKOYlJqTkQZnF+UQmXf5BCcGlmSaqCow6MNkQIOunAaCOEoLMOjDZGCLrowGgThKCrDow2RQi66cBoM4Sguw6MNucCAA=="
+				        "C8rPz9UJAhIKOYlJqTkQZnF+UQmXf5CCow6YMASxnXTAhBGI7awDJoxBbBcdMGECYrvqgAlTENtNB0yYgdjuOmDCnAsA"
 				    }),
 				    Content = if Text.Lower(Text.Trim(DataFolder)) = "demo"
 				        then Binary.Decompress(Binary.FromText(Demo, BinaryEncoding.Base64), Compression.Deflate)

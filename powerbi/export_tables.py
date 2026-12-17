@@ -150,7 +150,7 @@ def export(out: Path):
     save("Calendar", dt)
 
     blocks = core.blocks()
-    save("Room", pd.DataFrame({"Room": core.ROOMS, "Room label": [r.replace("OR ", "") for r in core.ROOMS],
+    save("Room", pd.DataFrame({"Room": core.ROOMS, "Room label": core.ROOMS,
                                "Room sort": range(1, len(core.ROOMS) + 1)}))
     svc = sorted(set(blocks["service"]) | set(core.SERVICE_COLORS))
     save("Service", pd.DataFrame({

@@ -50,7 +50,7 @@ import pipeline as pl
 
 DATA_PATH = "demo/synthetic_cases.csv"
 OUT_DIR = "models_demo"
-CUTOFF = "2030-07-01"    # for the made-up cases
+CUTOFF = "2026-07-01"    # for the made-up cases
 MIN_LEAF = 20              # fewest cases in any leaf of a tree model
 MAX_MINUTES = 24 * 60  # longer PACU stays are treated as recording errors
 SCHEDULED_PRIORITY = 5  # "Scheduled Cases"; 1-4 are urgent/emergent, 0 same-day add-ons

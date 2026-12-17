@@ -63,7 +63,7 @@ def calendar_figure(wb: pd.DataFrame, wf: pd.DataFrame, days: list, peaks: dict,
         text = [f"<b>{core.SERVICE_SHORT.get(s, s)}</b> {n}{' ↻' if r else ''}"
                 for s, n, r in zip(wb["service"], wb["n_cases"], wb["reordered"])]
         hover = [
-            f"<b>{core.SERVICE_NAMES.get(s, s)}</b> · {room.replace('OR ', '')} · {d:%a %d %b}<br>"
+            f"<b>{core.SERVICE_NAMES.get(s, s)}</b> · {room} · {d:%a %d %b}<br>"
             f"Booked {a:%H:%M}–{b:%H:%M} · happened {aa:%H:%M}–{bb:%H:%M}<br>"
             f"{n} case{'s' if n > 1 else ''}, {p} to PACU · surgeon{'s' if k > 1 else ''} {sg}<br>"
             f"{'<b>Our model changes the order</b>' if r else 'Our model keeps the order'}"
@@ -124,7 +124,7 @@ def calendar_figure(wb: pd.DataFrame, wf: pd.DataFrame, days: list, peaks: dict,
     fig.update_xaxes(range=[0, len(days)], tickvals=[i + 0.5 for i in range(len(days))],
                      ticktext=[f"<b>{pd.Timestamp(d):%A}</b>  {pd.Timestamp(d):%d %b}" for d in days],
                      side="top", tickfont=dict(size=13, color=INK), fixedrange=True, showline=False, ticks="")
-    fig.update_yaxes(tickvals=list(range(n)), ticktext=[f"<b>{r.replace('OR ', '')}</b>" for r in rooms],
+    fig.update_yaxes(tickvals=list(range(n)), ticktext=[f"<b>{r}</b>" for r in rooms],
                      range=[n - 0.05, -1.0], showgrid=False, fixedrange=True, showline=False,
                      tickfont=dict(size=12, color=INK))
     return _base(fig, 120 + 62 * n, margin=dict(l=10, r=10, t=34, b=4), barmode="overlay", bargap=0,

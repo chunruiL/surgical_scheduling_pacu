@@ -112,7 +112,7 @@ def render():
 
     def _blabel(b):
         r = bi.loc[b]
-        return (f"{r['day']:%a %d %b}  ·  {r['room'].replace('OR ', '')}  ·  {r['service']}  ·  "
+        return (f"{r['day']:%a %d %b}  ·  {r['room']}  ·  {r['service']}  ·  "
                 f"{r['n_cases']} case{'s' if r['n_cases'] > 1 else ''}{'  ·  ↻ reordered' if r['reordered'] else ''}")
 
     st.selectbox("Block", ids, key="block", format_func=_blabel)

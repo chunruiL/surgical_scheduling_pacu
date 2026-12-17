@@ -20,10 +20,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 NAME = "PACU Dashboard"
-OPEN_WEEK = "Week of 29 Jul 2030"                                # a typical week, as in dashboard/core.py
+OPEN_WEEK = "Week of 27 Jul 2026"                                # a typical week, as in dashboard/core.py
 LINE = 20000                                                     # characters per line of packed text
 PACKED = re.compile(rb'(Demo = Text\.Combine\(\{\r?\n)([ \t]*)"[A-Za-z0-9+/=",\s]*"(\r?\n[ \t]*\}\))')
-WEEK = re.compile(rb"'Week of \d{2} \w{3} \d{4}'")
+WEEK = re.compile(rb"'Week of \d{1,2} \w{3} \d{4}'")
 
 
 def tables(project: Path) -> dict[str, Path]:
